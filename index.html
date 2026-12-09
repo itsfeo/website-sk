@@ -7,24 +7,52 @@
   <meta name="description" content="Sri and Kavi invite you to celebrate their Poruwa ceremony on 19 January 2027 at DoubleTree by Hilton Weerawila, Sri Lanka.">
   <meta property="og:title" content="Sri & Kavi | Our Wedding">
   <meta property="og:description" content="Join us for our Poruwa ceremony on 19 January 2027 at 11:00 AM.">
-  <meta property="og:image" content="assets/engagement-2.jpg">
+  <meta property="og:image" content="assets/kavi-sri.jpg">
   <title>S&amp;K</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="#home" aria-label="Sri and Kavi home">S <span>&amp;</span> K</a>
-    <nav aria-label="Main navigation">
-      <a href="#details">The Day</a>
-      <a href="#gallery">Our Photos</a>
-      <a href="#venue">Venue</a>
-      <a href="#rsvp">RSVP</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+<body class="locked">
+<noscript><style>#splash,.music-toggle{display:none!important}body.locked{overflow:auto!important}</style></noscript>
+  <div class="splash" id="splash" role="dialog" aria-modal="true" aria-label="Save the date: Sri and Kavi, 19 January 2027">
+    <img class="fl fl-tl" src="assets/floral-a.webp" alt="" aria-hidden="true">
+    <img class="fl fl-tr" src="assets/floral-a.webp" alt="" aria-hidden="true">
+    <img class="fl fl-bl" src="assets/floral-b.webp" alt="" aria-hidden="true">
+    <img class="fl fl-br" src="assets/floral-b.webp" alt="" aria-hidden="true">
+    <div class="petals" id="petals" aria-hidden="true"></div>
+    <div class="splash-inner">
+      <p class="eyebrow splash-eyebrow">SAVE THE DATE</p>
+      <p class="splash-names">Sri <em>&amp;</em> Kavi</p>
+      <div class="ornament" aria-hidden="true"><span></span> ✦ <span></span></div>
+      <p class="splash-date">19 · 01 · 2027</p>
+      <p class="splash-day">TUESDAY</p>
+      <button class="rings-btn" id="rings-btn" type="button" aria-label="Touch the rings to open our invitation">
+        <svg class="rings" viewBox="0 0 270 180" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ecd9a8"/><stop offset=".5" stop-color="#b69a68"/><stop offset="1" stop-color="#85693a"/>
+            </linearGradient>
+            <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e6eef2"/><stop offset="1" stop-color="#b9c8d0"/>
+            </linearGradient>
+            <clipPath id="topx"><rect x="120" y="28" width="30" height="34"/></clipPath>
+          </defs>
+          <circle cx="102" cy="100" r="56" fill="none" stroke="url(#gold)" stroke-width="9"/>
+          <circle cx="168" cy="100" r="56" fill="none" stroke="url(#gold)" stroke-width="9"/>
+          <circle cx="102" cy="100" r="56" fill="none" stroke="url(#gold)" stroke-width="9" clip-path="url(#topx)"/>
+          <circle cx="102" cy="100" r="51.5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>
+          <circle cx="168" cy="100" r="51.5" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/>
+          <polygon points="168,14 179,27 168,40 157,27" fill="url(#gem)" stroke="#b69a68" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <span class="spark s1" aria-hidden="true">✦</span><span class="spark s2" aria-hidden="true">✦</span><span class="spark s3" aria-hidden="true">✦</span>
+      </button>
+      <p class="splash-hint">Touch the rings to open our invitation</p>
+    </div>
+  </div>
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Mute music" aria-pressed="false" hidden><span aria-hidden="true">♪</span></button>
+
 
   <main>
     <section class="hero" id="home">
@@ -38,7 +66,7 @@
       </div>
       <div class="hero-photo-wrap">
         <div class="photo-frame">
-          <img src="assets/engagement-2.jpg" alt="Sri and Kavi sharing a moment together" class="hero-photo">
+          <img src="assets/kavi-sri.jpg" alt="Sri and Kavi in a watercolour portrait surrounded by flowers" class="hero-photo">
         </div>
         <p class="photo-caption">A moment, a promise, a lifetime.</p>
       </div>
@@ -79,27 +107,6 @@
       <span class="quote-mark" aria-hidden="true">“</span>
       <p>The best thing to hold onto in life is each other.</p>
       <span class="quote-line"></span>
-    </section>
-
-    <section class="section gallery-section" id="gallery">
-      <div class="section-heading">
-        <p class="eyebrow">A FEW MOMENTS OF US</p>
-        <h2>Our Little Story</h2>
-        <p>A few favourite moments from our journey together.</p>
-      </div>
-      <div class="gallery-masonry">
-        <figure class="g-item"><button type="button" class="g-btn" data-full="assets/engagement-2.jpg" aria-label="View photo 2 larger"><img src="assets/engagement-2.jpg" alt="Sri and Kavi standing together, smiling at the camera" loading="lazy"></button><figcaption>Side by side.</figcaption></figure>
-        <figure class="g-item"><button type="button" class="g-btn" data-full="assets/engagement-5.jpg" aria-label="View photo 5 larger"><img src="assets/engagement-5.jpg" alt="Sri and Kavi holding hands, Kavi’s engagement ring catching the light" loading="lazy"></button><figcaption>Holding on.</figcaption></figure>
-        <figure class="g-item"><button type="button" class="g-btn" data-full="assets/engagement-6.jpg" aria-label="View photo 6 larger"><img src="assets/engagement-6.jpg" alt="Sri and Kavi sharing a close, quiet moment on the sofa" loading="lazy"></button><figcaption>Our quiet moments.</figcaption></figure>
-        <figure class="g-item"><button type="button" class="g-btn" data-full="assets/engagement-7.jpg" aria-label="View photo 7 larger"><img src="assets/engagement-7.jpg" alt="Sri and Kavi walking down a hallway together, Kavi glancing back with a smile" loading="lazy"></button><figcaption>Walking into forever.</figcaption></figure>
-      </div>
-      <div class="gallery-note gallery-note-wide">
-        <span class="gallery-sparkle" aria-hidden="true">✦</span>
-        <h3>Our next chapter</h3>
-        <p>We’re looking forward to making more beautiful memories — and sharing this day with the people we love.</p>
-        <p class="script">With love, Sri &amp; Kavi</p>
-      </div>
-      <!-- Add more photos: copy a <figure class="g-item"> above and change the image path. See README.md. -->
     </section>
 
     <section class="venue-section" id="venue">
@@ -183,7 +190,6 @@
     <p>Made with love for our special day.</p>
     <a href="#home" class="back-top">Back to top ↑</a>
   </footer>
-  <div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" aria-label="Close">×</button><img alt=""></div>
   <script src="script.js"></script>
 </body>
 </html>

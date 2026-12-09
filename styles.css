@@ -33,8 +33,8 @@ h1 em { color: var(--gold); font-weight: 400; }
 .button { display: inline-flex; align-items: center; gap: 28px; padding: 14px 20px; color: var(--white); background: var(--green); text-decoration: none; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; transition: background .2s, transform .2s; }
 .button:hover { background: #1d3328; transform: translateY(-2px); }
 .hero-photo-wrap { max-width: 470px; width: 100%; justify-self: center; position: relative; }
-.photo-frame { padding: 12px; border: 1px solid #c9b58e; background: #f9f6f0; box-shadow: 0 18px 45px rgba(43,52,42,.1); }
-.hero-photo { display: block; width: 100%; aspect-ratio: 3 / 4.1; object-fit: cover; object-position: center 48%; filter: grayscale(100%); }
+.photo-frame { padding: 12px; border: 1px solid #c9b58e; transform: rotate(1.2deg); background: #f9f6f0; box-shadow: 0 18px 45px rgba(43,52,42,.1); }
+.hero-photo { display: block; width: 100%; aspect-ratio: 3 / 4.1; object-fit: cover; object-position: center 48%;  }
 .photo-caption { font: italic 17px var(--serif); color: #7c786c; text-align: right; margin: 18px 0 0; }
 .hero-watermark { position: absolute; right: -20px; bottom: -105px; color: rgba(182,154,104,.07); font: 400 250px/.8 var(--serif); pointer-events: none; }
 .countdown-section { padding: 48px 20px 52px; text-align: center; background: #ebe4d8; }
@@ -141,8 +141,8 @@ footer p { font-size: 10px; color: #77766b; margin: 0; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
 
-img { filter: grayscale(100%); }
-.gallery-masonry { max-width: 1000px; margin: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+.gallery-masonry { max-width: 1000px; margin: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .g-item { margin: 0; }
 .g-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; overflow: hidden; }
 .g-btn img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; transition: transform .5s; }
@@ -220,3 +220,62 @@ img { max-width: 100%; }
   nav { gap: 0 9px; }
   nav a { font-size: 8px; letter-spacing: .08em; padding: 8px 0; }
 }
+
+/* ---- Save-the-date front page ---- */
+body.locked { overflow: hidden; }
+.splash { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; overflow-y: auto; overflow-x: hidden; background: radial-gradient(ellipse at 50% 38%, #fffaf1 0%, #f9f0de 55%, #f2e5cc 100%); transition: opacity .9s ease, visibility .9s; }
+.splash::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 15% 85%, rgba(240,180,170,.2), transparent 45%), radial-gradient(circle at 88% 12%, rgba(200,215,185,.25), transparent 45%); }
+.splash.leaving { opacity: 0; visibility: hidden; }
+.splash[hidden] { display: none; }
+.fl { position: absolute; pointer-events: none; user-select: none; opacity: 0; animation: flIn 1.8s ease .1s forwards; }
+.fl-tl { top: 0; left: 0; width: clamp(150px, 42vw, 360px); }
+.fl-tr { top: 0; right: 0; width: clamp(150px, 42vw, 360px); --flip: -1; }
+.fl-br { bottom: 0; right: 0; width: clamp(100px, 28vw, 250px); }
+.fl-bl { bottom: 0; left: 0; width: clamp(100px, 28vw, 250px); --flip: -1; }
+@keyframes flIn { from { opacity: 0; transform: scale(calc(var(--flip, 1) * .95), .95); } to { opacity: 1; transform: scale(var(--flip, 1), 1); } }
+.petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.petal { position: absolute; top: -30px; border-radius: 80% 0 80% 0; background: linear-gradient(135deg, #f8cfc8, #efa6a0); opacity: 0; animation: fall linear infinite; }
+@keyframes fall { 0% { transform: translate3d(0,-40px,0) rotate(0deg); opacity: 0; } 10% { opacity: .85; } 90% { opacity: .7; } 100% { transform: translate3d(var(--dx), 108vh, 0) rotate(var(--rot)); opacity: 0; } }
+.splash-inner { position: relative; z-index: 2; width: 100%; max-width: 560px; padding: 28px 20px; margin: auto; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.splash-inner > * { opacity: 0; animation: fadeUp 1s ease forwards; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.splash-eyebrow { animation-delay: .5s; letter-spacing: .38em; margin-bottom: 6px; }
+.splash-names { animation-delay: .8s; font: 400 clamp(62px, 17vw, 118px)/.95 var(--serif); letter-spacing: -.04em; color: var(--ink); margin: 0 0 14px; }
+.splash-names em { color: var(--gold); font-weight: 400; }
+.splash-inner .ornament { animation-delay: 1.1s; margin: 0 0 10px; }
+.splash-date { animation-delay: 1.3s; font: 500 clamp(24px, 6vw, 34px)/1.2 var(--serif); letter-spacing: .14em; margin: 8px 0 0; color: var(--green); }
+.splash-day { animation-delay: 1.4s; font-size: 10px; letter-spacing: .32em; color: #9a8051; font-weight: 600; margin: 2px 0 14px; }
+.rings-btn { animation-delay: 1.6s; position: relative; background: none; border: 0; padding: 12px 18px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rings-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 16px; }
+.rings { display: block; width: min(240px, 58vw); height: auto; overflow: visible; filter: drop-shadow(0 8px 14px rgba(120,95,40,.28)); animation: ringsFloat 4.2s ease-in-out infinite; transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .8s; }
+@keyframes ringsFloat { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+.rings-btn:hover .rings { filter: drop-shadow(0 10px 18px rgba(120,95,40,.38)) brightness(1.06); }
+.rings-btn::before { content: ""; position: absolute; inset: 14px 20px; border-radius: 50%; border: 1px solid rgba(182,154,104,.55); animation: ripple 2.6s ease-out infinite 2.2s; }
+@keyframes ripple { 0% { transform: scale(.85); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+.spark { position: absolute; color: var(--gold); font-size: 14px; opacity: 0; animation: twinkle 2.8s ease-in-out infinite; }
+.spark.s1 { top: 14%; left: 8%; animation-delay: 2.2s; }
+.spark.s2 { top: 8%; right: 10%; font-size: 18px; animation-delay: 3s; }
+.spark.s3 { bottom: 16%; right: 4%; font-size: 11px; animation-delay: 3.6s; }
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.15); } }
+.splash-hint { animation: fadeUp 1s ease 2s forwards, hintPulse 2.8s ease-in-out 3.2s infinite; font: italic 18px/1.4 var(--serif); color: #77766b; margin: 6px 0 0; }
+@keyframes hintPulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+/* opening */
+.splash.opening .splash-inner > *:not(.rings-btn) { animation: none; opacity: 0; transition: opacity .5s ease; }
+.splash.opening .rings { animation: none; transform: scale(1.35); filter: drop-shadow(0 0 26px rgba(224,190,115,.95)); }
+.splash.opening .rings-btn::before { animation: burst .9s ease-out forwards; }
+.splash.opening .spark { animation: none; opacity: 0; }
+@keyframes burst { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(2.6); opacity: 0; } }
+/* music button */
+.music-toggle { position: fixed; z-index: 150; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); width: 46px; height: 46px; border-radius: 50%; border: 1px solid #c9b58e; background: rgba(255,253,249,.92); color: var(--green); font-size: 20px; line-height: 1; cursor: pointer; box-shadow: 0 6px 18px rgba(43,52,42,.15); display: flex; align-items: center; justify-content: center; }
+.music-toggle[hidden] { display: none; }
+.music-toggle span { position: relative; }
+.music-toggle[aria-pressed="true"] span::after { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 2px; background: #9b3d2e; transform: rotate(-40deg); }
+@media (max-width: 760px) { .splash-hint { font-size: 17px; } }
+@media (max-height: 640px) { .splash-names { font-size: clamp(52px, 14vw, 84px); margin-bottom: 8px; } .rings { width: min(190px, 50vw); } .splash-day { margin-bottom: 4px; } }
+@media (prefers-reduced-motion: reduce) {
+  .petals, .spark, .rings-btn::before { display: none; }
+  .rings, .splash-hint { animation: none; }
+  .splash-inner > *, .fl { animation-duration: .01ms; animation-delay: 0s; }
+}
+@media (min-width: 900px) and (min-height: 700px) { .rings { width: 300px; } .splash-hint { font-size: 20px; } }
+.photo-frame { transform: none; }

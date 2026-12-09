@@ -5,8 +5,9 @@ A responsive, static wedding invitation site for the Poruwa ceremony. It uses pl
 ## Included
 - `index.html` — all wedding invitation content
 - `styles.css` — responsive styling
-- `script.js` — live countdown to the ceremony
-- `assets/engagement-2.jpg`, `engagement-5.jpg`, `engagement-6.jpg`, `engagement-7.jpg` — your photos, already converted to black and white
+- `script.js` — front page, music, countdown and RSVP form
+- `assets/kavi-sri.jpg` — the main photo (colour watercolour portrait)
+- `assets/floral-a.webp`, `assets/floral-b.webp` — flower artwork used on the front page
 
 ## Wedding details currently included
 - Couple: Sri & Kavi
@@ -27,9 +28,14 @@ Open `index.html` in a browser. Internet access is used only to load the Google 
 
 You can also deploy this folder directly to static hosting such as GitHub Pages, Cloudflare Pages, Netlify or an object-storage website endpoint.
 
-## Add more photos
-1. Put the image in `assets/` (the site’s CSS shows every image in black and white anyway).
-2. In `index.html`, copy one `<figure class="g-item">…</figure>` block in the gallery and change the image path in both `data-full` and `src`.
+## Front page (Save the Date)
+Guests first see a "Save the Date" page with two rings. Touching the rings opens the invitation and starts the music. To change the wording or date, edit the `splash` block at the top of `index.html`.
+
+## Music
+By default a soft built-in tune plays after the rings are touched (phones only allow sound after a tap, which is why it starts then). To use your own song, save it as `assets/music.mp3` and it will play instead. Please use music you have the rights to use. Guests can mute with the round ♪ button at the bottom-right.
+
+## Change the main photo
+Replace `assets/kavi-sri.jpg` with another image of the same name (portrait, about 1000px wide works well).
 
 ## RSVP responses in Google Sheets
 1. Create a new Google Sheet (any name).
