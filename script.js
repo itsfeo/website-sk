@@ -34,7 +34,7 @@
 
 (function () {
   // Paste your Google Apps Script web app URL here (see README.md, "RSVP responses in Google Sheets").
-  const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbwjhBerAojHqmmt5mtpa3AeXX97kRODmJPgIdAtGhBUR7uw_tuDHmW8sc14RW8tvt8h/exec";
+  const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbx1jqNqLk_kM-pt9p1IENHS-Rj8EF3f4KSGcVioHLTbeYME4m48MAV9PYeLkUb-fcyeBw/exec";
 
   const form = document.getElementById("rsvp-form");
   if (!form) return;
