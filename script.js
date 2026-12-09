@@ -106,86 +106,43 @@
   }
 
   // ---------- Music ----------
-  let ctx = null, master = null, timer = null, audioEl = null;
-  let usingFile = false, muted = false, started = false;
-  const midi = (m) => 440 * Math.pow(2, (m - 69) / 12);
-  const chords = [
-    { pad: [48, 55, 64, 71], arp: [72, 76, 79, 83, 79, 76, 72, 76] },  // C maj7
-    { pad: [45, 52, 60, 67], arp: [69, 72, 76, 79, 76, 72, 69, 72] },  // A min7
-    { pad: [41, 48, 57, 64], arp: [65, 69, 72, 76, 72, 69, 65, 69] },  // F maj7
-    { pad: [43, 50, 59, 62], arp: [67, 71, 74, 79, 74, 71, 67, 71] }   // G
-  ];
-  const STEP = 0.5; // seconds per note
-  let nextBar = 0, barIndex = 0;
-
-  function tone(freq, t, dur, vol, type, attack) {
-    const o = ctx.createOscillator(), g = ctx.createGain();
-    o.type = type; o.frequency.value = freq;
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.linearRampToValueAtTime(vol, t + attack);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(g); g.connect(master);
-    o.start(t); o.stop(t + dur + 0.1);
+  // A real audio file is used (rather than browser-generated sound) because phones can silence generated sound.
+  let audioEl = null, muted = false, wasPlaying = false;
+  function fadeIn() {
+    if (!audioEl) return;
+    audioEl.volume = 0;
+    let v = 0;
+    const iv = setInterval(() => {
+      v = Math.min(0.7, v + 0.03);
+      try { audioEl.volume = v; } catch (e) {}
+      if (v >= 0.7) clearInterval(iv);
+    }, 120);
   }
-  function scheduleBar(t, chord) {
-    chord.pad.forEach((m, i) => tone(midi(m), t, STEP * 8 + 0.8, 0.045, "sine", 1.1 + i * 0.1));
-    chord.arp.forEach((m, i) => {
-      const at = t + i * STEP;
-      tone(midi(m), at, 2.2, 0.085, "sine", 0.015);
-      tone(midi(m) * 2, at, 1.0, 0.02, "sine", 0.01);
-    });
-  }
-  function pump() {
-    if (!ctx || ctx.state !== "running") return;
-    while (nextBar < ctx.currentTime + 2) {
-      scheduleBar(nextBar, chords[barIndex % chords.length]);
-      nextBar += STEP * 8; barIndex++;
+  function playMusic() {
+    if (!audioEl) {
+      audioEl = new Audio(MUSIC_FILE);
+      audioEl.loop = true;
+      audioEl.preload = "auto";
     }
+    audioEl.muted = muted;
+    const pr = audioEl.play();
+    if (pr && pr.then) pr.then(fadeIn).catch(() => {});
   }
-  function startSynth() {
-    if (!ctx || timer) return;
-    master = ctx.createGain();
-    master.gain.value = 0;
-    const delay = ctx.createDelay(1.0); delay.delayTime.value = 0.38;
-    const fb = ctx.createGain(); fb.gain.value = 0.38;
-    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2600;
-    const wet = ctx.createGain(); wet.gain.value = 0.35;
-    master.connect(ctx.destination);
-    master.connect(delay); delay.connect(lp); lp.connect(fb); fb.connect(delay); lp.connect(wet); wet.connect(ctx.destination);
-    master.gain.setTargetAtTime(muted ? 0 : 0.8, ctx.currentTime, 1.2);
-    nextBar = ctx.currentTime + 0.2;
-    pump();
-    timer = setInterval(pump, 400);
-  }
-  function startMusic() {
-    if (started) return;
-    started = true;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    try { if (AC) { ctx = new AC(); ctx.resume && ctx.resume(); } } catch (e) { ctx = null; }
-    let fell = false;
-    const fallback = () => { if (fell) return; fell = true; usingFile = false; startSynth(); };
-    try {
-      audioEl = new Audio();
-      audioEl.loop = true; audioEl.volume = 0.6; audioEl.src = MUSIC_FILE;
-      audioEl.addEventListener("error", fallback);
-      const pr = audioEl.play();
-      if (pr && pr.then) {
-        pr.then(() => { usingFile = true; if (ctx && ctx.suspend) ctx.suspend(); }).catch(fallback);
-      }
-    } catch (e) { fallback(); }
-  }
+  function startMusic() { try { playMusic(); } catch (e) {} }
   function setMuted(m) {
     muted = m;
-    if (usingFile && audioEl) audioEl.muted = m;
-    if (master && ctx) master.gain.setTargetAtTime(m ? 0 : 0.8, ctx.currentTime, 0.15);
+    if (audioEl) audioEl.muted = m;
     toggle.setAttribute("aria-pressed", m ? "true" : "false");
     toggle.setAttribute("aria-label", m ? "Unmute music" : "Mute music");
   }
-  toggle.addEventListener("click", () => setMuted(!muted));
+  toggle.addEventListener("click", () => {
+    if (!audioEl || audioEl.paused) { setMuted(false); try { playMusic(); } catch (e) {} return; }
+    setMuted(!muted);
+  });
   document.addEventListener("visibilitychange", () => {
-    if (!started || muted) return;
-    if (document.hidden) { if (usingFile && audioEl) audioEl.pause(); else if (ctx) ctx.suspend(); }
-    else { if (usingFile && audioEl) audioEl.play().catch(() => {}); else if (ctx) { ctx.resume(); } }
+    if (!audioEl) return;
+    if (document.hidden) { wasPlaying = !audioEl.paused; audioEl.pause(); }
+    else if (wasPlaying) { audioEl.play().catch(() => {}); }
   });
 
   // ---------- Open the invitation ----------
@@ -202,8 +159,6 @@
       document.body.classList.remove("locked");
       window.scrollTo(0, 0);
       toggle.hidden = false;
-      const h = document.querySelector("#home .hero-copy h1");
-      if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
     }, wait1 + wait2);
   }
   btn.addEventListener("click", openInvitation);

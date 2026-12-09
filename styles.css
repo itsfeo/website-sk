@@ -279,3 +279,4 @@ body.locked { overflow: hidden; }
 }
 @media (min-width: 900px) and (min-height: 700px) { .rings { width: 300px; } .splash-hint { font-size: 20px; } }
 .photo-frame { transform: none; }
+[tabindex="-1"]:focus, h1:focus { outline: none; }

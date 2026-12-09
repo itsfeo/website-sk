@@ -32,7 +32,7 @@ You can also deploy this folder directly to static hosting such as GitHub Pages,
 Guests first see a "Save the Date" page with two rings. Touching the rings opens the invitation and starts the music. To change the wording or date, edit the `splash` block at the top of `index.html`.
 
 ## Music
-By default a soft built-in tune plays after the rings are touched (phones only allow sound after a tap, which is why it starts then). To use your own song, save it as `assets/music.mp3` and it will play instead. Please use music you have the rights to use. Guests can mute with the round ♪ button at the bottom-right.
+The invitation plays a soft piano-and-strings piece (`assets/music.mp3`, an original arrangement over the classic wedding chord progression) after the rings are touched. Phones only allow sound after a tap, which is why it starts then. To use a different song, replace `assets/music.mp3` with your own file of the same name. Please use music you have the rights to use. Guests can mute or restart it with the round ♪ button at the bottom-right.
 
 ## Change the main photo
 Replace `assets/kavi-sri.jpg` with another image of the same name (portrait, about 1000px wide works well).
