@@ -6,13 +6,13 @@ A responsive, static wedding invitation site for the Poruwa ceremony. It uses pl
 - `index.html` — all wedding invitation content
 - `styles.css` — responsive styling
 - `script.js` — front page, music, countdown and RSVP form
-- `assets/kavi-sri.jpg` — the main photo (colour watercolour portrait)
-- `assets/floral-a.webp`, `assets/floral-b.webp` — flower artwork used on the front page
+- `assets/splash.jpg` — photo on the Save the Date front page
+- `assets/hero.jpg` — main photo inside the invitation
 
 ## Wedding details currently included
 - Couple: Sri & Kavi
 - Date: Tuesday, 19 January 2027
-- Poruwa ceremony: 11:00 AM Sri Lanka time
+- Poruwa ceremony: 10:29 AM Sri Lanka time
 - Venue: DoubleTree by Hilton Weerawila, Sri Lanka
 - Contact: Sri — 077 733 2896; Kavi — 076 710 9168
 
@@ -34,8 +34,8 @@ Guests first see a "Save the Date" page with two rings. Touching the rings opens
 ## Music
 The invitation plays a soft piano-and-strings piece (`assets/music.mp3`, an original arrangement over the classic wedding chord progression) after the rings are touched. Phones only allow sound after a tap, which is why it starts then. To use a different song, replace `assets/music.mp3` with your own file of the same name. Please use music you have the rights to use. Guests can mute or restart it with the round ♪ button at the bottom-right.
 
-## Change the main photo
-Replace `assets/kavi-sri.jpg` with another image of the same name (portrait, about 1000px wide works well).
+## Change the photos
+Replace `assets/hero.jpg` (main page) or `assets/splash.jpg` (front page) with another image of the same name (portrait, about 1000px wide works well).
 
 ## RSVP responses in Google Sheets
 1. Create a new Google Sheet (any name).

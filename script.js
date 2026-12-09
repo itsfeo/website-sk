@@ -1,6 +1,6 @@
 (function () {
-  // The ceremony is listed at 11:00 AM Sri Lanka time (UTC+05:30).
-  const target = new Date("2027-01-19T11:00:00+05:30").getTime();
+  // The ceremony is listed at 10:29 AM Sri Lanka time (UTC+05:30).
+  const target = new Date("2027-01-19T10:29:00+05:30").getTime();
   const fields = {
     days: document.getElementById("days"),
     hours: document.getElementById("hours"),
